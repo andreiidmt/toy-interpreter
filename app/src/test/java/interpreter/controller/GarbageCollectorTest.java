@@ -24,6 +24,6 @@ class GarbageCollectorTest {
     void keepsTheLocationsReachableThroughTheHeap() {
         Set<Integer> roots = GarbageCollector.getAddrFromSymTable(symTable);
         Map<Integer, IValue> kept = GarbageCollector.safeGarbageCollector(roots, heap);
-        assertEquals(Set.of(1, 2, 3), kept.keySet());       
+        assertEquals(Set.of(1, 2, 3), kept.keySet());
     }
 }
