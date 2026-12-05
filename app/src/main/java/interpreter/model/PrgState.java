@@ -86,11 +86,12 @@ public class PrgState {
 
     @Override
     public String toString(){
-        return "ExeStack: " + exeStack + "\n" + "SymTable: " + symTable + "\n" + "Out: " + out + "\n";
+        return "Id: " + id + '\n' + "ExeStack: " + exeStack + "\n" + "SymTable: " + symTable + "\n" + "Out: " + out + "\n";
     }
 
     public String toLogString(){
         var sb = new StringBuilder();
+        sb.append("Id: ").append(id).append('\n');
         sb.append("ExeStack:\n");
         exeStack.toList().forEach(s -> sb.append(s).append("\n"));
         sb.append("SymTable:\n");
