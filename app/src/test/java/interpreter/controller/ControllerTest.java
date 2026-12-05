@@ -23,7 +23,7 @@ class ControllerTest {
     @TempDir
     Path dir;
 
-    private PrgState run(IStmt program) throws MyException {
+    private PrgState run(IStmt program) throws Exception {
         PrgState state = PrgState.of(program);
         var repo = new Repository(state, dir.resolve("log.txt").toString());
         new Controller(repo, false).allStep();
@@ -31,21 +31,21 @@ class ControllerTest {
     }
 
     @Test
-    void example1() throws MyException {
+    void example1() throws Exception {
         PrgState state = run(Examples.ex1);
         assertTrue(state.getExeStack().isEmpty());
         assertEquals(new IntValue(2), state.getOut().get(0));
     }
 
     @Test
-    void example2() throws MyException {
+    void example2() throws Exception {
         PrgState state = run(Examples.ex2);
         assertTrue(state.getExeStack().isEmpty());
         assertEquals(new IntValue(18), state.getOut().get(0));
     }
 
     @Test
-    void example3() throws MyException {
+    void example3() throws Exception {
         PrgState state = run(Examples.ex3);
         assertTrue(state.getExeStack().isEmpty());
         assertEquals(new IntValue(2), state.getOut().get(0));
@@ -88,40 +88,40 @@ class ControllerTest {
     }
 
     @Test
-    void ex5Prints5() throws MyException{
+    void ex5Prints5() throws Exception{
         PrgState s = run(Examples.ex5);
         assertEquals(new IntValue(5), s.getOut().get(0));
     }
 
     @Test
-    void ex6PrintsBothReferences() throws MyException {
+    void ex6PrintsBothReferences() throws Exception {
         PrgState s = run(Examples.ex6);
         assertEquals(new RefValue(1, new IntType()), s.getOut().get(0));
         assertEquals(new RefValue(2, new RefType(new IntType())), s.getOut().get(1));
     }
 
     @Test
-    void ex7ReadsThroughBothReferences() throws MyException {
+    void ex7ReadsThroughBothReferences() throws Exception {
         PrgState s = run(Examples.ex7);
         assertEquals(new IntValue(20), s.getOut().get(0));
         assertEquals(new IntValue(25), s.getOut().get(1));
     }
 
     @Test
-    void ex8WriteChangesTheHeapValue() throws MyException {
+    void ex8WriteChangesTheHeapValue() throws Exception {
         PrgState s = run(Examples.ex8);
         assertEquals(new IntValue(20), s.getOut().get(0));
         assertEquals(new IntValue(35), s.getOut().get(1));
     }
 
     @Test
-    void ex9PrintsTwentyWithTheSafeCollector() throws MyException {
+    void ex9PrintsTwentyWithTheSafeCollector() throws Exception {
         PrgState s = run(Examples.ex9);
         assertEquals(new IntValue(20), s.getOut().get(0));
     }
 
     @Test
-    void ex10LoopCountsDownToZero() throws MyException {
+    void ex10LoopCountsDownToZero() throws Exception {
         PrgState s = run(Examples.ex10);
         assertEquals(5, s.getOut().size());
         assertEquals(new IntValue(4), s.getOut().get(0));
