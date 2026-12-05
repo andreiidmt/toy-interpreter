@@ -4,13 +4,15 @@ import interpreter.exceptions.MyException;
 import interpreter.model.PrgState;
 import interpreter.model.expression.IExp;
 
+import java.util.Optional;
+
 public record PrintStmt(IExp exp) implements IStmt{
 
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         var out = state.getOut();
         out.add(exp.eval(state.getSymTable(), state.getHeap()));
-        return state;
+        return Optional.empty();
     }
 
     @Override

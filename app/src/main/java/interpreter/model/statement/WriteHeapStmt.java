@@ -7,9 +7,11 @@ import interpreter.model.expression.IExp;
 import interpreter.model.value.IValue;
 import interpreter.model.value.RefValue;
 
+import java.util.Optional;
+
 public record WriteHeapStmt(String varName, IExp exp) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException{
+    public Optional<PrgState> execute(PrgState state) throws MyException{
         if (!state.getSymTable().isDefined(varName))
             throw new StatementException("wH: " + varName + " is not defined");
         if (!(state.getSymTable().lookup(varName)instanceof RefValue ref))
@@ -22,7 +24,7 @@ public record WriteHeapStmt(String varName, IExp exp) implements IStmt {
             throw new StatementException("wH: " + val + " has type: " + val.getType() +
                     ", expected: " + ref.locationType());
         state.getHeap().update(ref.address(), val);
-        return state;
+        return Optional.empty();
     }
 
     @Override

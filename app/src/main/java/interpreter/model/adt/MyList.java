@@ -9,29 +9,29 @@ public class MyList<T> implements IList<T>{
     private List<T> list = new ArrayList<>();
 
     @Override
-    public void add(T v){
+    public synchronized void add(T v){
         list.add(v);
     }
 
     @Override
-    public T get(int pos) throws ADTException{
+    public synchronized T get(int pos) throws ADTException{
         if (pos < 0 || pos >= list.size())
             throw new ADTException("Invalid position index.");
         return list.get(pos);
     }
 
     @Override
-    public int size(){
+    public synchronized int size(){
         return list.size();
     }
 
     @Override
-    public String toString(){
+    public synchronized String toString(){
         return list.toString();
     }
 
     @Override
-    public List<T> toList(){
+    public synchronized List<T> toList(){
         return List.copyOf(this.list);
     }
 }

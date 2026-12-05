@@ -6,9 +6,11 @@ import interpreter.model.PrgState;
 import interpreter.model.expression.IExp;
 import interpreter.model.value.IValue;
 
+import java.util.Optional;
+
 public record AssignStmt(String id, IExp exp) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         var symTable = state.getSymTable();
         if (!symTable.isDefined(id)){
             throw new StatementException("Variable " + id + " isn't declared.");
@@ -19,7 +21,7 @@ public record AssignStmt(String id, IExp exp) implements IStmt {
                     " the assigned variable does not match.");
         }
         symTable.update(id, val);
-        return state;
+        return Optional.empty();
     }
 
     @Override

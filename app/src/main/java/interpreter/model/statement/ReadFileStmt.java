@@ -1,6 +1,5 @@
 package interpreter.model.statement;
 
-import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
@@ -10,10 +9,11 @@ import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
 
 import java.io.IOException;
+import java.util.Optional;
 
 public record ReadFileStmt(IExp exp, String varName) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException{
+    public Optional<PrgState> execute(PrgState state) throws MyException{
         if (!(exp.eval(state.getSymTable(), state.getHeap()) instanceof StringValue fileName))
             throw new StatementException("readFile: " + exp + " is not a string");
         var fileTable = state.getFileTable();
@@ -40,7 +40,7 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt {
             throw new StatementException("readFile: not an integer" +": " + e.getMessage());
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override
