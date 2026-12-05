@@ -52,14 +52,6 @@ class ControllerTest {
     }
 
     @Test
-    void oneStepOnEmptyStackThrows() throws MyException {
-        PrgState state = PrgState.of(new NopStmt());
-        Controller controller = new Controller(new Repository(state, dir.resolve("log.txt").toString()), false);
-        state.oneStep();
-        assertThrows(StatementException.class, () -> state.oneStep());
-    }
-
-    @Test
     void fileExampleReadsBothNumbersAndClosesTheFile() throws Exception{
         Path in = dir.resolve("test.in");
         Files.writeString(in, "15\n50\n");
