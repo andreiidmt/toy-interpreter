@@ -36,4 +36,10 @@ class IfStmtTest {
         new IfStmt(new ValueExp(new BoolValue(true)), thenS, elseS).execute(state);
         assertEquals(thenS, state.getExeStack().pop());
     }
+
+    @Test
+    void ifCreatesNoThread() throws MyException {
+        var stmt = new IfStmt(new ValueExp(new BoolValue(true)), thenS, elseS);
+        assertTrue(stmt.execute(state).isEmpty());
+    }
 }

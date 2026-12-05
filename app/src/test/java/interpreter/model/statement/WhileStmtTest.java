@@ -5,6 +5,7 @@ import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
 import interpreter.model.expression.*;
 import interpreter.model.type.IntType;
+import interpreter.model.value.BoolValue;
 import interpreter.model.value.IntValue;
 import interpreter.model.value.StringValue;
 import org.junit.jupiter.api.Test;
@@ -54,5 +55,12 @@ class WhileStmtTest {
         PrgState state = PrgState.of(new NopStmt());
         var loop = new WhileStmt(new ValueExp(new IntValue(1)), new NopStmt());
         assertThrows(StatementException.class, () -> loop.execute(state));
+    }
+
+    @Test
+    void whileCreatesNoThread() throws MyException {
+        PrgState state = PrgState.of(new NopStmt());
+        var loop = new WhileStmt(new ValueExp(new BoolValue(true)), new NopStmt());
+        assertTrue(loop.execute(state).isEmpty());
     }
 }

@@ -32,6 +32,13 @@ class WriteHeapStmtTest {
     }
 
     @Test
+    void writeHeapCreatesNoThread() throws MyException {
+        new NewStmt("v", new ValueExp(new IntValue(20))).execute(state);
+        var stmt = new WriteHeapStmt("v", new ValueExp(new IntValue(30)));
+        assertTrue(stmt.execute(state).isEmpty());
+    }
+
+    @Test
     void notReferenceThrows() throws MyException{
         new VarDeclStmt("a", new IntType()).execute(state);
         var exec = new WriteHeapStmt("a", new ValueExp(new IntValue(30)));

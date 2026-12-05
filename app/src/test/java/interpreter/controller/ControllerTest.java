@@ -1,10 +1,11 @@
 package interpreter.controller;
 
 import interpreter.exceptions.MyException;
-import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
-import interpreter.model.statement.IStmt;
-import interpreter.model.statement.NopStmt;
+import interpreter.model.expression.ReadHeapExp;
+import interpreter.model.expression.ValueExp;
+import interpreter.model.expression.VarExp;
+import interpreter.model.statement.*;
 import interpreter.model.type.IntType;
 import interpreter.model.type.RefType;
 import interpreter.model.value.IntValue;
@@ -16,8 +17,10 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ControllerTest {
     @TempDir
@@ -118,5 +121,38 @@ class ControllerTest {
         assertEquals(5, s.getOut().size());
         assertEquals(new IntValue(4), s.getOut().get(0));
         assertEquals(new IntValue(0), s.getOut().get(4));
+    }
+
+    @Test
+    void removeCompletedPrgKeepsOnlyTheRunningStates() throws MyException {
+        PrgState running = PrgState.of(new NopStmt());
+        PrgState completed = PrgState.of(new NopStmt());
+        completed.oneStep();
+        var controller = new Controller(new Repository(running, dir.resolve("log.txt").toString()), false);
+        assertEquals(List.of(running), controller.removeCompletedPrg(List.of(running, completed)));
+    }
+
+    @Test
+    void ex11RunsCorrectly() throws Exception{
+        PrgState s = run(Examples.ex11);
+        assertEquals(new IntValue(10), s.getOut().get(0));
+        assertEquals(new IntValue(30), s.getOut().get(3));
+        assertEquals(new IntValue(10), s.getSymTable().lookup("v"));
+        assertEquals(new IntValue(30), s.getHeap().get(1));
+    }
+
+    @Test
+    void collectorKeepsALocationReachableOnlyFromAChildThread() throws Exception {
+        // fork(Ref int b; new(b, 7); print(rH(b))); nop; nop; nop; nop; nop
+        IStmt child = new CompStmt(new VarDeclStmt("b", new RefType(new IntType())),
+                new CompStmt(new NewStmt("b", new ValueExp(new IntValue(7))),
+                        new PrintStmt(new ReadHeapExp(new VarExp("b")))));
+        IStmt program = new CompStmt(new ForkStmt(child),
+                new CompStmt(new NopStmt(),
+                        new CompStmt(new NopStmt(),
+                                new CompStmt(new NopStmt(),
+                                        new CompStmt(new NopStmt(), new NopStmt())))));
+        PrgState s = run(program);                  // the main thread never declares b
+        assertEquals(List.of(new IntValue(7)), s.getOut().toList());
     }
 }

@@ -31,6 +31,12 @@ class NewStmtTest {
     }
 
     @Test
+    void newCreatesNoThread() throws MyException {
+        var stmt = new NewStmt("v", new ValueExp(new IntValue(20)));
+        assertTrue(stmt.execute(state).isEmpty());
+    }
+
+    @Test
     void variableNotDeclaredThrows() throws MyException{
         var exec = new NewStmt("a", new ValueExp(new IntValue(20)));
         assertThrows(StatementException.class, () -> exec.execute(state));

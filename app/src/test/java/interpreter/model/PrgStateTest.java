@@ -16,4 +16,19 @@ class PrgStateTest {
         assertThrows(StatementException.class, state::oneStep);
     }
 
+    @Test
+    void idsAreDistinct() {
+        PrgState first = PrgState.of(new NopStmt());
+        PrgState second = PrgState.of(new NopStmt());
+        assertNotEquals(first.getId(), second.getId());
+    }
+
+    @Test
+    void isNotCompleted() throws MyException{
+        PrgState first = PrgState.of(new NopStmt());
+        assertTrue(first.isNotCompleted());
+        first.oneStep();
+        assertFalse(first.isNotCompleted());
+    }
+
 }

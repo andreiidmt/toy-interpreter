@@ -39,4 +39,11 @@ class AssignStmtTest {
         var stmt = new AssignStmt("v", new ValueExp(new BoolValue(true)));
         assertThrows(StatementException.class, () -> stmt.execute(state));
     }
+
+    @Test
+    void assignCreatesNoThread() throws MyException {
+        new VarDeclStmt("v", new IntType()).execute(state);
+        var stmt = new AssignStmt("v", new ValueExp(new IntValue(2)));
+        assertTrue(stmt.execute(state).isEmpty());
+    }
 }

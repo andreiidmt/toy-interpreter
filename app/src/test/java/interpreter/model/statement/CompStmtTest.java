@@ -30,4 +30,10 @@ class CompStmtTest {
         assertEquals(second, state.getExeStack().pop());
     }
 
+    @Test
+    void compCreatesNoThread() throws MyException {
+        var stmt = new CompStmt(new NopStmt(), new NopStmt());
+        assertTrue(stmt.execute(state).isEmpty());
+    }
+
 }

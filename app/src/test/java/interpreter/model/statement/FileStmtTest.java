@@ -118,6 +118,10 @@ class FileStmtTest {
         assertThrows(StatementException.class, () -> ex.execute(state));
     }
 
-
-
+    @Test
+    void fileStatementsCreateNoThread() throws MyException {
+        assertTrue(new OpenRFileStmt(file).execute(state).isEmpty());
+        assertTrue(new ReadFileStmt(file, "x").execute(state).isEmpty());
+        assertTrue(new CloseRFileStmt(file).execute(state).isEmpty());
+    }
 }

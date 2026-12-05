@@ -50,4 +50,10 @@ class VarDeclStmtTest {
         assertEquals(new StringValue(""), state.getSymTable().lookup("a"));
     }
 
+    @Test
+    void varDeclCreatesNoThread() throws MyException {
+        var stmt = new VarDeclStmt("v", new IntType());
+        assertTrue(stmt.execute(state).isEmpty());
+    }
+
 }

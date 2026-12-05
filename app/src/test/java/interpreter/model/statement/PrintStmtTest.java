@@ -25,4 +25,10 @@ class PrintStmtTest {
         new PrintStmt(new ValueExp(new IntValue(7))).execute(state);
         assertEquals(new IntValue(7), state.getOut().get(0));
     }
+
+    @Test
+    void printCreatesNoThread() throws MyException {
+        var stmt = new PrintStmt(new ValueExp(new IntValue(7)));
+        assertTrue(stmt.execute(state).isEmpty());
+    }
 }
