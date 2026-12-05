@@ -40,7 +40,7 @@ public class Controller {
             }
         }
         prgList.addAll(newPrgList); // the new threads
-        for (PrgState prg : prgList) repo.logPrgStateExec(prg); // after the step
+        for (PrgState prg : prgList) {repo.logPrgStateExec(prg); display(prg);} // after the step
         repo.setPrgList(prgList);
     }
 
