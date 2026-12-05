@@ -55,8 +55,8 @@ class ControllerTest {
     void oneStepOnEmptyStackThrows() throws MyException {
         PrgState state = PrgState.of(new NopStmt());
         Controller controller = new Controller(new Repository(state, dir.resolve("log.txt").toString()), false);
-        controller.oneStep(state);
-        assertThrows(StatementException.class, () -> controller.oneStep(state));
+        state.oneStep();
+        assertThrows(StatementException.class, () -> state.oneStep());
     }
 
     @Test
